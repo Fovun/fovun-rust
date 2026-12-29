@@ -1,0 +1,22 @@
+[package]
+name = "fovun"
+version = "1.0.0"
+authors = ["OpenAPI Generator team and contributors"]
+description = "Every endpoint here was exercised against a live Fovun instance, and the examples are the requests and responses it actually returned.  Authenticate with a scoped key from **Settings > Developers**. Each endpoint lists the scope it needs."
+# Override this license by providing a License Object in the OpenAPI.
+license = "MIT"
+edition = "2021"
+
+[dependencies]
+serde = { version = "^1.0", features = ["derive"] }
+serde_with = { version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "^1.0"
+serde_repr = "^0.1"
+url = "^2.5"
+percent-encoding = "^2.3"
+reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "query", "form"] }
+
+[features]
+default = ["native-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]
